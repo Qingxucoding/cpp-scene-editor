@@ -1,0 +1,29 @@
+newmtl bottom
+Kd 1 1 1
+Ke 0 0 0
+map_Kd bottom.png
+
+newmtl top
+Kd 1 1 1
+Ke 0 0 0
+map_Kd top.png
+
+newmtl left
+Kd 1 1 1
+Ke 0 0 0
+map_Kd left.png
+
+newmtl right
+Kd 1 1 1
+Ke 0 0 0
+map_Kd right.png
+
+newmtl back
+Kd 1 1 1
+Ke 0 0 0
+map_Kd back.png
+
+newmtl front
+Kd 1 1 1
+Ke 0 0 0
+map_Kd front.png

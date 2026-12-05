@@ -1,7 +1,59 @@
 # C++ 场景编辑器
 
-使用 C++11、SDL2 和 GLM 构建的交互式场景编辑器。编辑器从高度图生成地形，加载天空盒与模型，并支持用鼠标选取和拖动模型。归档源码通过软件光栅化流水线绘制场景，并实现 Blinn–Phong 光照。
+在 Windows 上运行的交互式三维场景编辑器。C++11 软件光栅化流水线负责裁剪、三角形光栅化、深度测试和片元着色，SDL2 负责窗口、输入和帧缓冲显示，GLM 用于矩阵与向量运算。
 
-## 演示
+![软件光栅化渲染的样例场景](docs/demo.png)
 
-旧项目以 `OpenGL Scene Editor` 为目录名，保存了完整操作录像，以及地形生成、鼠标交互、模型拖拽和角色移动的分段录屏。录屏用于核对交互流程与画面效果。构建步骤随可编译源码整理后补充。
+上图由仓库附带的高度图、天空盒纹理和 OBJ 样例实际渲染得到。
+
+## 我的贡献
+
+- **天空盒渲染**。加载带六面纹理的环境网格，使用独立视图矩阵保留摄像机朝向，将天空盒片元置于远处深度。摄像机移动时背景保持稳定，场景物体可正常遮挡背景。
+- **Blinn–Phong 局部光照**。在软件片元着色器中计算环境光、漫反射和半程向量镜面项，叠加带距离衰减的点光源，并将高动态范围颜色映射到显示范围。
+
+项目起源于本科图形学团队作业，在 TinyRenderer 教学框架上扩展。完整编辑器还包括团队实现的高度图地形、射线与地形求交、OBJ 放置与拖拽、相机交互及角色地形跟随。历史材料使用过「OpenGL 场景编辑器」这一名称，本仓库的实现由 CPU 完成光栅化。
+
+## 构建与运行
+
+已用 Windows x64、Visual Studio 2022 的 C++ 工具、CMake 3.31 和 SDL2 2.30.12 开发包验证。解压 SDL2 的 VC 开发包，将下例的 `SDL2_DIR` 指向包含 `sdl2-config.cmake` 的目录。
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DSDL2_DIR=C:/deps/SDL2-2.30.12/cmake
+cmake --build build --config Release
+Set-Location build/Release
+.\scene-editor.exe
+```
+
+构建后，SDL2 动态库和 `model/` 样例资源会复制到可执行文件旁。
+
+| 操作 | 功能 |
+| --- | --- |
+| 右键拖动、滚轮 | 转动相机、缩放视图 |
+| `F`，随后点击地形 | 选择 OBJ 文件并放置模型 |
+| 左键拖动 | 拾取并移动已放置的模型 |
+| `W` `A` `S` `D` | 移动角色 |
+| `Esc` | 退出 |
+
+模型文件及其材质、纹理应放在纯 ASCII 路径下，以兼容归档中的模型加载器。仓库内的 `model/light_blue.obj` 可作为导入样例。
+
+### 单帧验证
+
+在可执行文件目录运行以下命令。程序会渲染默认场景，写出 `666 × 500` 的 BMP 并退出。
+
+```powershell
+$env:SDL_VIDEODRIVER = 'dummy'
+.\scene-editor.exe --render-frame demo.bmp
+Remove-Item Env:SDL_VIDEODRIVER
+```
+
+## 源码与许可
+
+| 路径 | 内容 |
+| --- | --- |
+| [`src/skyMesh.h`](src/skyMesh.h)、[`src/TRRenderer.cpp`](src/TRRenderer.cpp) | 天空盒、独立视图矩阵和深度处理 |
+| [`src/TRShadingPipeline.cpp`](src/TRShadingPipeline.cpp) | 光栅化和 Blinn–Phong 片元着色 |
+| [`src/mapMesh.h`](src/mapMesh.h)、[`src/main.cpp`](src/main.cpp) | 高度图地形、输入处理和编辑循环 |
+| [`model/`](model/) | 随仓库提供的合成演示资产 |
+| [`CMakeLists.txt`](CMakeLists.txt) | 构建和运行资源配置 |
+
+教学框架的 MIT 许可见 [`LICENSE.txt`](LICENSE.txt)，GLM 的许可见 [`include/glm/copying.txt`](include/glm/copying.txt)。stb_image 与 tinyobjloader 的许可保留在各自头文件中，SDL2 由开发包提供。
