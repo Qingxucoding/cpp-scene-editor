@@ -2,9 +2,24 @@
 
 在 Windows 上运行的交互式三维场景编辑器。C++11 软件光栅化流水线负责裁剪、三角形光栅化、深度测试和片元着色，SDL2 负责窗口、输入和帧缓冲显示，GLM 用于矩阵与向量运算。
 
+## 演示
+
+| 高度图地形与天空盒 | 鼠标拾取地形 |
+| --- | --- |
+| ![旋转视角观察高度图地形和天空盒](docs/demos/terrain.gif) | ![用鼠标与地形交互](docs/demos/terrain-picking.gif) |
+
+| 加载与拖拽 OBJ 模型 | 角色沿地形移动 |
+| --- | --- |
+| ![加载并拖拽 OBJ 模型](docs/demos/model-placement.gif) | ![角色沿地形移动](docs/demos/character-movement.gif) |
+
+动图由旧 `exercise` 仓库的录屏裁剪压缩而来。[完整演示视频](docs/demos/full-demo.mp4)
+
+<details>
+<summary>查看当前仓库样例的单帧截图</summary>
+
 ![软件光栅化渲染的样例场景](docs/demo.png)
 
-上图由仓库附带的高度图、天空盒纹理和 OBJ 样例实际渲染得到。
+</details>
 
 ## 我的贡献
 
