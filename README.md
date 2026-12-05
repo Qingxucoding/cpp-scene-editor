@@ -12,7 +12,7 @@
 | --- | --- |
 | ![加载并拖拽 OBJ 模型](docs/demos/model-placement.gif) | ![角色沿地形移动](docs/demos/character-movement.gif) |
 
-动图由旧 `exercise` 仓库的录屏裁剪压缩而来。[完整演示视频](docs/demos/full-demo.mp4)
+[完整演示视频](docs/demos/full-demo.mp4)
 
 <details>
 <summary>查看当前仓库样例的单帧截图</summary>
